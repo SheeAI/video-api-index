@@ -1,0 +1,453 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>MiniMax H3 cost calculator · Video API Index</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: #f7f8fc;
+        color: #18223a;
+        font:
+          15px/1.5 system-ui,
+          sans-serif;
+      }
+      main {
+        max-width: 1120px;
+        margin: auto;
+        padding: 0 34px 56px;
+      }
+      header,
+      nav,
+      .row,
+      .top,
+      .brand {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+      }
+      header {
+        height: 82px;
+        border-bottom: 1px solid #dce1eb;
+      }
+      .brand {
+        font-size: 19px;
+        letter-spacing: -0.65px;
+        font-weight: 750;
+        gap: 10px;
+      }
+      svg {
+        display: block;
+      }
+      a {
+        color: #3545af;
+        text-decoration: none;
+        font-weight: 550;
+      }
+      a:hover {
+        text-decoration: underline;
+      }
+      nav {
+        font-size: 14px;
+      }
+      .top {
+        margin: 46px 0 25px;
+      }
+      h1 {
+        font-size: clamp(31px, 4.3vw, 48px);
+        line-height: 1.1;
+        letter-spacing: -0.055em;
+        margin: 8px 0 15px;
+      }
+      p {
+        color: #52617a;
+        margin: 0;
+      }
+      .tag,
+      th,
+      label {
+        font-weight: 650;
+        font-size: 12px;
+        letter-spacing: 0.04em;
+        color: #54627a;
+      }
+      .tag {
+        color: #414ed6;
+        letter-spacing: 0.11em;
+      }
+      select,
+      input,
+      button {
+        font: inherit;
+        color: inherit;
+        background: white;
+        border: 1px solid #ccd3e2;
+        padding: 9px;
+        border-radius: 7px;
+        min-width: 0;
+      }
+      input,
+      select {
+        width: 100%;
+        font-size: 16px;
+        display: block;
+        margin-top: 6px;
+        font-weight: 550;
+      }
+      button {
+        cursor: pointer;
+      }
+      button:hover {
+        background: #eef1ff;
+      }
+      .panel {
+        background: #1e2952;
+        color: white;
+        border-radius: 16px;
+        display: grid;
+        grid-template-columns: 1fr 1fr 1.5fr;
+        align-items: center;
+        gap: 32px;
+        padding: 24px 30px;
+      }
+      .panel label {
+        color: #d8dfff;
+      }
+      .panel input,
+      .panel select {
+        color: #192447;
+      }
+      .total {
+        border-left: 1px solid #505c81;
+        padding-left: 30px;
+      }
+      .total span {
+        display: block;
+        color: #c6cfee;
+        font-size: 13px;
+      }
+      output {
+        font-size: 27px;
+        letter-spacing: -0.7px;
+        font-weight: 650;
+      }
+      .row {
+        margin: 32px 0 15px;
+      }
+      h2 {
+        font-size: 20px;
+        letter-spacing: -0.6px;
+        margin: 0;
+      }
+      .card {
+        background: white;
+        border: 1px solid #dee2ee;
+        border-radius: 14px;
+        overflow: hidden;
+        box-shadow: 0 5px 15px #28306906;
+      }
+      table {
+        border-spacing: 0;
+        width: 100%;
+        text-align: left;
+        font-variant-numeric: tabular-nums;
+      }
+      th {
+        background: #eff2f9;
+        text-align: left;
+      }
+      th,
+      td {
+        padding: 14px 21px;
+      }
+      td {
+        border-top: 1px solid #edf0f6;
+      }
+      td small {
+        display: block;
+        color: #637089;
+      }
+      td:first-child {
+        font-weight: 650;
+      }
+      td:nth-last-child(-n + 3),
+      th:nth-last-child(-n + 3) {
+        text-align: right;
+      }
+      td:last-child {
+        font-weight: 750;
+      }
+      td b {
+        display: block;
+        height: 4px;
+        background: #e6eaff;
+        margin: 6px 0 0 auto;
+        width: 100%;
+        border-radius: 4px;
+      }
+      td i {
+        display: block;
+        background: #5364df;
+        height: 100%;
+        border-radius: 4px;
+        min-width: 2px;
+      }
+      footer {
+        margin-top: 24px;
+        font-size: 14px;
+        display: grid;
+        gap: 12px;
+      }
+      summary {
+        cursor: pointer;
+        font-weight: 650;
+      }
+      details p {
+        margin: 10px 0;
+      }
+      @media (max-width: 720px) {
+        main {
+          padding: 0 16px 36px;
+        }
+        .top {
+          display: block;
+          margin: 28px 0 20px;
+        }
+        .top label {
+          display: block;
+          margin-top: 14px;
+        }
+        header {
+          height: 66px;
+        }
+        nav {
+          gap: 10px;
+        }
+        .brand {
+          font-size: 16px;
+        }
+        .panel {
+          grid-template-columns: 1fr 1fr;
+          gap: 16px;
+          padding: 18px;
+        }
+        .total {
+          grid-column: span 2;
+          border: 0;
+          padding: 0;
+        }
+        th,
+        td {
+          padding: 12px 8px;
+          font-size: 13px;
+        }
+        th {
+          font-size: 11px;
+        }
+        td:nth-child(3),
+        th:nth-child(3) {
+          display: none;
+        }
+        td small {
+          display: none;
+        }
+        .row {
+          gap: 4px;
+        }
+        h2 {
+          font-size: 17px;
+        }
+        .row button {
+          font-size: 13px;
+        }
+        nav a:first-child {
+          display: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <div class="brand">
+          <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true">
+            <rect width="32" height="32" rx="9" fill="#4956d9" />
+            <path
+              fill="white"
+              d="M7 9h4v14H7zm7 3h4v11h-4zm7-6h4v17h-4z"
+            /></svg
+          >Video API Index
+        </div>
+        <nav>
+          <a href="#method">Methodology</a
+          ><a href="prices.csv" download>CSV ↓</a
+          ><a href="prices.json" download>JSON ↓</a>
+        </nav>
+      </header>
+      <section class="top">
+        <div>
+          <div class="tag">VIDEO GENERATION / 768P</div>
+          <h1>MiniMax H3 pricing</h1>
+          <p>Text to video · 16:9 · No reference video · USD</p>
+        </div>
+        <label>Snapshot<select id="day"></select></label>
+      </section>
+      <section class="panel">
+        <label
+          >Seconds per clip<select id="seconds">
+            <option>5</option>
+            <option selected>10</option>
+            <option>15</option>
+          </select></label
+        ><label
+          >Number of clips<input
+            type="number"
+            min="1"
+            max="10000"
+            id="count"
+            value="100"
+        /></label>
+        <div class="total">
+          <span id="scope">Estimated batch cost</span
+          ><output aria-live="polite"></output>
+        </div>
+      </section>
+      <div class="row">
+        <h2 id="offers"></h2>
+        <button id="share">Copy comparison link</button>
+      </div>
+      <div class="card">
+        <table>
+          <thead>
+            <tr>
+              <th>Provider ↗</th>
+              <th>Tier</th>
+              <th>Per clip</th>
+              <th>Per sec</th>
+              <th>Batch</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <footer>
+        <p id="age"></p>
+        <details id="method" open>
+          <summary>How we compare</summary>
+          <p>
+            Each estimate multiplies the published USD rate by output seconds
+            and clip count. Excludes add-ons, discounts, taxes, retries and any
+            per-job rounding. Click a provider for its source. Resolution alone
+            does not establish equivalent model versions, audio, quality or
+            usable output rates.
+          </p>
+          <p>
+            Maintained by
+            <a href="https://vgenv.com/en/minimax-h3-api">vgenv</a>, a listed
+            provider. We sort all listed tiers by price. This sample covers
+            selected providers only. Compare dated snapshots using the selector
+            above.
+          </p>
+        </details>
+      </footer>
+    </main>
+    <script type="application/json" id="data">
+      /*DATA*/
+    </script>
+    <script>
+      const $ = (s) => document.querySelector(s),
+        rows = JSON.parse($("#data").textContent),
+        params = new URLSearchParams(location.search);
+      const day = $("#day"),
+        seconds = $("#seconds"),
+        count = $("#count"),
+        share = $("#share");
+      for (const d of [...new Set(rows.map((r) => r.date))].reverse())
+        day.add(new Option(d, d));
+      for (const el of [day, seconds, count]) {
+        if (params.has(el.id)) {
+          const old = el.value;
+          el.value = params.get(el.id);
+          if (!el.value || !el.validity.valid) el.value = old;
+        }
+        el.oninput = render;
+      }
+      const money = (n) =>
+        "$" +
+        (n / 1e6).toLocaleString("en-US", {
+          minimumFractionDigits: 2,
+          maximumFractionDigits: 6,
+        });
+      function render() {
+        const list = rows
+          .filter((r) => r.date === day.value)
+          .sort(
+            (a, b) =>
+              a.micros - b.micros || a.provider.localeCompare(b.provider),
+          );
+        const clips = Number(count.value),
+          s = Number(seconds.value),
+          valid = count.validity.valid && Number.isInteger(clips) && clips >= 1;
+        const table = $("tbody");
+        table.replaceChildren();
+        $("#age").textContent =
+          Date.now() - Date.parse(day.value) > 14 * 86400000
+            ? "Historical prices · Recheck sources before budgeting."
+            : "Public list prices checked " + day.value + ".";
+        $("#offers").textContent =
+          new Set(list.map((x) => x.provider)).size +
+          " providers · " +
+          list.length +
+          " rates";
+        $("output").textContent = valid
+          ? money(list[0].micros * s * clips) +
+            " – " +
+            money(list.at(-1).micros * s * clips)
+          : "Enter 1–10,000 clips";
+        share.disabled = !valid;
+        share.textContent = "Copy comparison link";
+        for (const r of list) {
+          const tr = table.insertRow(),
+            a = document.createElement("a"),
+            note = document.createElement("small");
+          a.href = r.source;
+          a.textContent = r.provider + " ↗";
+          tr.insertCell().append(a);
+          const tier = tr.insertCell();
+          tier.textContent = r.tier;
+          note.textContent = r.terms;
+          tier.append(note);
+          tr.insertCell().textContent = money(r.micros * s);
+          tr.insertCell().textContent = money(r.micros);
+          const total = tr.insertCell();
+          total.textContent = valid ? money(r.micros * s * clips) : "—";
+          const bar = document.createElement("b"),
+            fill = document.createElement("i");
+          fill.style.width = (100 * r.micros) / list.at(-1).micros + "%";
+          bar.append(fill);
+          total.append(bar);
+        }
+      }
+      share.onclick = async () => {
+        const url = new URL(location.href);
+        url.search = new URLSearchParams({
+          seconds: seconds.value,
+          count: count.value,
+          day: day.value,
+        });
+        try {
+          await navigator.clipboard.writeText(url.href);
+          share.textContent = "Link copied";
+        } catch {
+          prompt("Copy this link", url.href);
+        }
+      };
+      render();
+    </script>
+  </body>
+</html>

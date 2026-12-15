@@ -1,0 +1,51 @@
+[
+  {
+    "provider": "vgenv",
+    "tier": "Base Swift",
+    "micros": 1950,
+    "source": "https://api.vgenv.com/v1/billing/config",
+    "terms": "Prepaid · Swift draft tier"
+  },
+  {
+    "provider": "vgenv",
+    "tier": "Base Fast",
+    "micros": 3000,
+    "source": "https://api.vgenv.com/v1/billing/config",
+    "terms": "Prepaid · Fast tier"
+  },
+  {
+    "provider": "vgenv",
+    "tier": "Base Standard",
+    "micros": 4500,
+    "source": "https://api.vgenv.com/v1/billing/config",
+    "terms": "Prepaid · Standard tier"
+  },
+  {
+    "provider": "vgenv",
+    "tier": "Base Enhanced",
+    "micros": 9000,
+    "source": "https://api.vgenv.com/v1/billing/config",
+    "terms": "Prepaid · Enhanced tier"
+  },
+  {
+    "provider": "vgenv",
+    "tier": "Base Quality",
+    "micros": 12000,
+    "source": "https://api.vgenv.com/v1/billing/config",
+    "terms": "Prepaid · Quality tier"
+  },
+  {
+    "provider": "CheaperGen",
+    "tier": "H3 768p",
+    "micros": 57000,
+    "source": "https://cheapergen.com/models/minimax/h3/cheapest",
+    "terms": "Public rate · No monthly plan"
+  },
+  {
+    "provider": "Replicate",
+    "tier": "H3 768p",
+    "micros": 80000,
+    "source": "https://replicate.com/minimax/h3",
+    "terms": "Output only · Reference video costs extra"
+  }
+]
